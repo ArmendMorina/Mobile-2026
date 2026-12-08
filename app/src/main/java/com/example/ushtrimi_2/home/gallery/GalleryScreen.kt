@@ -21,16 +21,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ushtrimi_2.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GalleryScreen(
+    galleryViewModel: GalleryViewModel = viewModel(),
     contactId: String,
     onBack: () -> Unit,
     onGalleryItemClicked: (Int) -> Unit
 ) {
-    val galleryRepo = remember { GalleryRepo() }
 
     Scaffold(
         topBar = {
@@ -49,7 +50,7 @@ fun GalleryScreen(
     ) { innerPadding ->
         GalleryList(
             modifier = Modifier.padding(innerPadding),
-            images = galleryRepo.loadGalleryImages(contactId),
+            images = galleryViewModel.loadGalleryItemsByContactId(contactId),
             onGalleryItemClicked = onGalleryItemClicked
         )
     }

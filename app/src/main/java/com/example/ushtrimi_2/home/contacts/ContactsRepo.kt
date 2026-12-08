@@ -14,14 +14,14 @@ class ContactsRepo {
     )
 
 
-    fun getContacts(): List<ContactsUIModel> = List(100){index->
-        val currentUser = index+1
+    fun getContacts(): List<ContactsUIModel> = List(100) { index ->
+        val currentUser = index + 1
         ContactsUIModel(
             firstName = "Firstname ${currentUser}",
             lastName = "Lastname ${currentUser}",
             email = "firstName${currentUser}.lastname${currentUser}@example.om",
             id = UUID.randomUUID().toString(),
-            avatarId =  avatars[index % avatars.size]
+            avatarId = avatars[index % avatars.size]
         )
     }
 
@@ -29,10 +29,10 @@ class ContactsRepo {
 }
 
 data class ContactsUIModel(
-    val firstName: String ,
-    val lastName : String,
+    val firstName: String,
+    val lastName: String,
     val email: String,
-    val id : String ,
+    val id: String,
     val avatarId: Int
 )
 

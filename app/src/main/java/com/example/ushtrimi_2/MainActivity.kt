@@ -47,6 +47,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ushtrimi_2.navigation.AppNavigation
 import com.example.ushtrimi_2.reusableCoomposable.ReusableInputFiled
 import com.example.ushtrimi_2.ui.theme.Ushtrimi_2Theme
@@ -137,10 +138,9 @@ fun GreetingPreview() {
 
 @Composable
 fun LoginScreen(
+    loginViewModel: LoginViewModel = viewModel(),
     onLoginSuccessfully: ()-> Unit
 ) {
-    var email by rememberSaveable { mutableStateOf("") }
-    var password by rememberSaveable { mutableStateOf("") }
     val context = LocalContext.current
     var showErrorAlert by remember { mutableStateOf(false) }
 
@@ -170,9 +170,9 @@ fun LoginScreen(
             )
             //email
             ReusableInputFiled(
-                value = email,
+                value = loginViewModel.getEmail(),
                 event = {enteredEmail->
-                  email = enteredEmail
+                  loginViewModel.updateEmail(enteredEmail)
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 label = stringResource(R.string.email)
@@ -180,9 +180,9 @@ fun LoginScreen(
 
             //password
             ReusableInputFiled(
-               value = password,
+               value = loginViewModel.getPassword(),
                event = {eneteredPassword->
-                   password = eneteredPassword
+                   loginViewModel.updatePassword(eneteredPassword)
                },
                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                visualTransformation = PasswordVisualTransformation(),
@@ -191,7 +191,7 @@ fun LoginScreen(
 
             Button(
                 onClick = {
-                    if (validateUser(email = email, password = password)){
+                    if (validateUser(email = loginViewModel.getEmail(), password = loginViewModel.getPassword())){
                         Toast.makeText(context,"Email and password from user are correct",
                             Toast.LENGTH_LONG).show();
                         onLoginSuccessfully.invoke()
@@ -203,7 +203,7 @@ fun LoginScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(32.dp),
-                enabled = !email.isBlank() && !password.isBlank()
+                enabled = !loginViewModel.getEmail().isBlank() && !loginViewModel.getPassword().isBlank()
             ) {
                 Text(text = stringResource(R.string.login))
             }
@@ -229,9 +229,4 @@ fun LoginScreen(
             }
         )
     }
-
-
-
-
-
 }

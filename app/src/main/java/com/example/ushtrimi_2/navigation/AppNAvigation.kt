@@ -31,7 +31,8 @@ fun AppNavigation() {
             }
         }
         composable(Routes.HOME) {
-            HomeScreen() { contactId ->
+            HomeScreen(
+            ) { contactId ->
                 navigationControlloer.navigate(Routes.navigateToGalleryWithContactId(contactId)/*"gallery/${contactId}"*/)
             }
         }
@@ -46,7 +47,7 @@ fun AppNavigation() {
             val contactId = navBackStackEntry.arguments?.getString(Routes.CONTACT_ID) ?: ""
 
             GalleryScreen(
-                contactId,
+                contactId = contactId,
                 onGalleryItemClicked = { galleryItemId ->
                     navigationControlloer.navigate("galleryItem/$galleryItemId")
                 },
