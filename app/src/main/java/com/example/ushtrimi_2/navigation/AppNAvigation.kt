@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ushtrimi_2.LoginScreen
+import com.example.ushtrimi_2.home.contacts.AddContactScreen
 import com.example.ushtrimi_2.home.contacts.HomeScreen
 import com.example.ushtrimi_2.home.gallery.FullScreenGalleryItem
 import com.example.ushtrimi_2.home.gallery.GalleryScreen
@@ -32,9 +33,14 @@ fun AppNavigation() {
         }
         composable(Routes.HOME) {
             HomeScreen(
+                onAddContactClicked = { navigationControlloer.navigate(Routes.ADD_CONTACT) }
             ) { contactId ->
                 navigationControlloer.navigate(Routes.navigateToGalleryWithContactId(contactId)/*"gallery/${contactId}"*/)
             }
+        }
+
+        composable(Routes.ADD_CONTACT) {
+            AddContactScreen(onBack = { navigationControlloer.popBackStack() })
         }
 
         composable(
@@ -77,6 +83,7 @@ fun AppNavigation() {
 object Routes {
     const val LOGIN = "login"
     const val HOME = "home"
+    const val ADD_CONTACT = "addContact"
 
     const val GALLERY_ROUTE = "gallery"
     const val CONTACT_ID = "contactId"
